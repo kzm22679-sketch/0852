@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بطاقة تهنئة العام الجديد 2027 | هندسة الإلكترونيك والذكاء الاصطناعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060b18;
+      --bg-card: rgba(13, 22, 43, 0.85);
+      --cyan: #22d3ee;
+      --violet: #8b5cf6;
+      --gold: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b, var(--bg-dark) 45%, #020617 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+    }
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 28px;
+      padding: 36px 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(34, 211, 238, 0.08);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--gold));
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .ai-icon {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(139, 92, 246, 0.25));
+      border: 1.5px solid rgba(34, 211, 238, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 25px rgba(34, 211, 238, 0.22);
+    }
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #e0f2fe, #c4b5fd, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(2, 6, 23, 0.65);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1.1rem;
+      text-align: center;
+      outline: none;
+      transition: 0.25s ease;
+    }
+    input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.35);
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(34, 211, 238, 0.35);
+    }
+    .error {
+      color: #fb7185;
+      font-size: 0.9rem;
+      min-height: 22px;
+      margin-top: 8px;
+    }
+    .student-name {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #fde68a;
+      margin: 10px 0 18px;
+      text-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+    }
+    .message-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 20px;
+      font-size: 1.08rem;
+      line-height: 1.95;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+    .quote-box {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(139, 92, 246, 0.16));
+      border-right: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #fef3c7;
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+    .footer {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 14px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="login-view" class="card fade-in">
+      <div class="badge">✨ العام الجديد 2027 • AI & Electronics</div>
+      <div class="ai-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+          <rect x="9" y="9" width="6" height="6"></rect>
+          <line x1="9" y1="1" x2="9" y2="4"></line>
+          <line x1="15" y1="1" x2="15" y2="4"></line>
+          <line x1="9" y1="20" x2="9" y2="23"></line>
+          <line x1="15" y1="20" x2="15" y2="23"></line>
+          <line x1="20" y1="9" x2="23" y2="9"></line>
+          <line x1="20" y1="14" x2="23" y2="14"></line>
+          <line x1="1" y1="9" x2="4" y2="9"></line>
+          <line x1="1" y1="14" x2="4" y2="14"></line>
+        </svg>
+      </div>
+      <h1>بطاقتك الخاصة بانتظارك</h1>
+      <p id="welcome-hint" class="subtitle">أدخل رقمك التسلسلي ورمز الحماية (PIN) لعرض بطاقة التهنئة الخاصة بك.</p>
+      
+      <div class="input-group">
+        <input type="number" id="student-id" placeholder="رقم الطالب (1 - 52)" min="1" max="52" />
+        <input type="password" id="student-pin" placeholder="أدخل رمز PIN المكون من 4 أرقام" maxlength="4" inputmode="numeric" />
+      </div>
+      <button onclick="unlockCard()">فتح بطاقة التهنئة</button>
+      <div id="error-msg" class="error"></div>
+    </div>
+
+    <div id="card-view" class="card hidden">
+      <div class="badge">🎓 كلية البوليتكنك للتخصصات الهندسية • المرحلة الثانية</div>
+      <div class="ai-icon">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L14.8 8.6L22 9.2L16.5 13.9L18.2 21L12 17.3L5.8 21L7.5 13.9L2 9.2L9.2 8.6L12 2Z"></path>
+        </svg>
+      </div>
+      <h1>كل عام وأنت بألف خير</h1>
+      <div id="display-name" class="student-name"></div>
+      <div class="message-box">
+        انقضى عام واكتملت خطوة، وها أنتم الآن في خطوة جديدة لإكمال مسيرتكم التعليمية.<br>
+        كنتم ومازلتم إخوة وأصدقاء.. شكراً لكم.
+      </div>
+      <div id="display-quote" class="quote-box"></div>
+      <div class="footer">
+        قسم تقنيات هندسة الإلكترونيك والذكاء الاصطناعي — الدراسة المسائية 2026–2027
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STUDENTS = [
+  {
+    "id": 1,
+    "name": "ادهم مظفر",
+    "pin": "2774",
+    "quote": "طموحك وإصرارك هما سر تميزك، دمت فخراً لزملائك وللقسم."
+  },
+  {
+    "id": 2,
+    "name": "ازاد علي",
+    "pin": "8603",
+    "quote": "بهمتك العالية ستصنع لنفسك مستقبلاً هندسياً باهراً بإذن الله."
+  },
+  {
+    "id": 3,
+    "name": "اسامة عبد الخالق",
+    "pin": "2303",
+    "quote": "روحك التعاونية وذكاؤك التقني يضيفان قيمة حقيقية لكل مشروع وخطوة."
+  },
+  {
+    "id": 4,
+    "name": "ايمن ماهر",
+    "pin": "1222",
+    "quote": "كل تحدٍ تجاوزته هذا العام جعلك أقوى وأقرب إلى أحلامك الكبيرة."
+  },
+  {
+    "id": 5,
+    "name": "بهاء اسامه",
+    "pin": "6283",
+    "quote": "أتمنى لك عاماً مليئاً بالإنجازات العلمية والتألق المستمر."
+  },
+  {
+    "id": 6,
+    "name": "تبارك بهجت",
+    "pin": "7653",
+    "quote": "إبداعك وهدوؤك في العمل يلهمان من حولك، كل التوفيق لكِ في القادم."
+  },
+  {
+    "id": 7,
+    "name": "تكتم خالد",
+    "pin": "4006",
+    "quote": "خطواتك الثابتة نحو النجاح تستحق كل التقدير، دمتِ متألقة دائماً."
+  },
+  {
+    "id": 8,
+    "name": "حسين فائز",
+    "pin": "7533",
+    "quote": "طاقتك الإيجابية وحرصك على التعلم يجعلانك نموذجاً رائعاً للطالب المجتهد."
+  },
+  {
+    "id": 9,
+    "name": "حيدر رعد",
+    "pin": "3950",
+    "quote": "بإصرارك وطموحك لا حدود لما يمكنك تحقيقه في عالم الهندسة والذكاء الاصطناعي."
+  },
+  {
+    "id": 10,
+    "name": "دينا عادل",
+    "pin": "6697",
+    "quote": "تألقك المستمر واجتهادك يجعلان مسيرتك الجامعية مليئة بالنجاحات المشرقة."
+  },
+  {
+    "id": 11,
+    "name": "رقية نزار",
+    "pin": "3933",
+    "quote": "كل عام وأنتِ أقرب لطموحاتك، وبخطى واثقة نحو قمة التميز الهندسي."
+  },
+  {
+    "id": 12,
+    "name": "زهراء نبيل",
+    "pin": "5533",
+    "quote": "ذكاؤك وإصرارك يصنعان الفرق دائماً، أتمنى لكِ عاماً مليئاً بالخير والتفوق."
+  },
+  {
+    "id": 13,
+    "name": "زينب باسم",
+    "pin": "5732",
+    "quote": "ثقتك بنفسك وتفانيك في دراستك هما مفتاح نجاحك في كل مرحلة قادمة."
+  },
+  {
+    "id": 14,
+    "name": "سيف كنعان",
+    "pin": "2255",
+    "quote": "دمت سنداً طيباً لزملائك، وعامك الجديد مليء بالصحة والتفوق والنجاح."
+  },
+  {
+    "id": 15,
+    "name": "صفاء عادل",
+    "pin": "6597",
+    "quote": "إصرارك على التميز يعكس روحك الطموحة، بالتوفيق في كل خطوة قادمة."
+  },
+  {
+    "id": 16,
+    "name": "طيبة طارق",
+    "pin": "5950",
+    "quote": "حضورك الإيجابي واجتهادك المستمر يجعلان عامك الجديد حافلاً بالإنجازات."
+  },
+  {
+    "id": 17,
+    "name": "عباس طالب",
+    "pin": "2095",
+    "quote": "بكل فخر واعتزاز نهنئك، ونسأل الله لك التوفيق الدائم والنجاح الباهر."
+  },
+  {
+    "id": 18,
+    "name": "عبد الرحمن عمر",
+    "pin": "5173",
+    "quote": "تفكيرك التحليلي وهدوؤك يجعلانك مبدعاً في حل أصعب التحديات التقنية."
+  },
+  {
+    "id": 19,
+    "name": "عبد الرزاق عادل",
+    "pin": "5178",
+    "quote": "عام جديد يبدأ بطموح أكبر، دمت متألقاً ومثابراً في مسيرتك الدراسية."
+  },
+  {
+    "id": 20,
+    "name": "عبد العزيز مأمون",
+    "pin": "7967",
+    "quote": "خطوتك القادمة ستكون أجمل وأنجح بإذن الله، كل عام وأنت بألف خير."
+  },
+  {
+    "id": 21,
+    "name": "عبد الله احمد",
+    "pin": "9289",
+    "quote": "مثابرتك المستمرة هي وقود نجاحك، أتمنى لك عاماً مكللاً بالتفوق."
+  },
+  {
+    "id": 22,
+    "name": "عبد الله عمر",
+    "pin": "4743",
+    "quote": "روحك الطيبة وتعاونك مع الجميع يتركان أثراً جميلاً لا يُنسى."
+  },
+  {
+    "id": 23,
+    "name": "عبد الله محمد",
+    "pin": "3564",
+    "quote": "كل عام وأنت أقوى وأكثر إلهاماً، بالتوفيق في مسيرتك الهندسية المميزة."
+  },
+  {
+    "id": 24,
+    "name": "عبد الله ياسين",
+    "pin": "6531",
+    "quote": "استمر بنفس الشغف والاجتهاد، فالمستقبل يبتسم لمن يعمل بإخلاص."
+  },
+  {
+    "id": 25,
+    "name": "علا حيدر",
+    "pin": "6670",
+    "quote": "بإصرارك وذكائك ستواصلين حصد النجاحات في عالم التكنولوجيا والذكاء الاصطناعي."
+  },
+  {
+    "id": 26,
+    "name": "علي اثير",
+    "pin": "4595",
+    "quote": "شغفك بالتعلم والتطوير يمنحك تميزاً واضحاً، كل التوفيق لك في العام الجديد."
+  },
+  {
+    "id": 27,
+    "name": "علي رياض",
+    "pin": "7521",
+    "quote": "ثباتك واجتهادك هما طريقك نحو القمة، دمت فخراً لزملائك دائماً."
+  },
+  {
+    "id": 28,
+    "name": "علي ستار",
+    "pin": "8435",
+    "quote": "أتمنى لك عاماً جديداً مليئاً بالفرص الجميلة والإنجازات الهندسية الرائعة."
+  },
+  {
+    "id": 29,
+    "name": "علي سلمان",
+    "pin": "7249",
+    "quote": "تعاونك وروحك الرياضية في الدراسة يجعلانك صديقاً وزميلاً عزيزاً للجميع."
+  },
+  {
+    "id": 30,
+    "name": "علي محمد",
+    "pin": "3687",
+    "quote": "كل خطوة تخطوها اليوم تقربك أكثر من أهدافك الكبيرة، موفق دائماً."
+  },
+  {
+    "id": 31,
+    "name": "علي هاني",
+    "pin": "8670",
+    "quote": "طاقتك وشغفك بالتفاصيل يصنعان منك مهندساً مبدعاً، كل عام وأنت بخير."
+  },
+  {
+    "id": 32,
+    "name": "فاطمة باسم",
+    "pin": "7125",
+    "quote": "أتمنى لكِ عاماً مشرقاً بالإنجازات والتميز، ودمتِ في أتم الصحة والسعادة."
+  },
+  {
+    "id": 33,
+    "name": "محمد نصير",
+    "pin": "6163",
+    "quote": "اجتهادك الهادئ وإصرارك يتركان بصمة جميلة، بالتوفيق في كل ما هو قادم."
+  },
+  {
+    "id": 34,
+    "name": "محمود دريد",
+    "pin": "3037",
+    "quote": "عام جديد يحمل لك الخير والتوفيق، استمر في التألق والنجاح يا صديقي."
+  },
+  {
+    "id": 35,
+    "name": "مصطفى حسين",
+    "pin": "4136",
+    "quote": "بهمتك العالية وتفكيرك المنظم ستصل إلى كل ما تطمح إليه بإذن الله."
+  },
+  {
+    "id": 36,
+    "name": "مصطفى صفاء",
+    "pin": "2013",
+    "quote": "كل عام وأنت بألف خير، وبانتظارك عام حافل بالنجاحات والأفكار المبدعة."
+  },
+  {
+    "id": 37,
+    "name": "مقتدى احمد",
+    "pin": "6328",
+    "quote": "إصرارك وطموحك يلهمان من حولك، دمت ناجحاً ومتقدماً في مسيرتك العلمية."
+  },
+  {
+    "id": 38,
+    "name": "هشام طه",
+    "pin": "8796",
+    "quote": "روحك الإيجابية وحضورك المميز يضيفان الكثير لزملائك، عامك سعيد ومبارك."
+  },
+  {
+    "id": 39,
+    "name": "ياسر سعد",
+    "pin": "5229",
+    "quote": "خطواتك الواثقة نحو المستقبل تستحق الإشادة، أتمنى لك عاماً مليئاً بالتفوق."
+  },
+  {
+    "id": 40,
+    "name": "يحيى احسان",
+    "pin": "9604",
+    "quote": "ذكاءك وشغفك بالتقنية هما سلاحك نحو مستقبل مشرق ومتميز بإذن الله."
+  },
+  {
+    "id": 41,
+    "name": "يوسف حسين",
+    "pin": "2609",
+    "quote": "كل التوفيق لك في عامك الجديد، ودمت مثالاً للأخوة والاجتهاد والعطاء."
+  },
+  {
+    "id": 42,
+    "name": "يوسف حميد",
+    "pin": "5480",
+    "quote": "أتمنى لك عاماً مليئاً بالصحة والسعادة والتقدم في دراستك الهندسية."
+  },
+  {
+    "id": 43,
+    "name": "يوسف قيس",
+    "pin": "7790",
+    "quote": "بكل تقدير واعتزاز نهنئك بالعام الجديد، ونسأل الله لك دوام التفوق والنجاح."
+  },
+  {
+    "id": 44,
+    "name": "يونس حسيب",
+    "pin": "7320",
+    "quote": "ختامها مسك.. كل عام وأنت بألف خير، وبالتوفيق الدائم في مسيرتك القادمة."
+  },
+  {
+    "id": 45,
+    "name": "صفاء عادل",
+    "pin": "1840",
+    "quote": "إصرارك على التميز يعكس روحك الطموحة، بالتوفيق في كل خطوة قادمة."
+  },
+  {
+    "id": 46,
+    "name": "دينا عادل",
+    "pin": "3547",
+    "quote": "تألقك المستمر واجتهادك يجعلان مسيرتك الجامعية مليئة بالنجاحات المشرقة."
+  },
+  {
+    "id": 47,
+    "name": "زين",
+    "pin": "8232",
+    "quote": "روحك المبادرة وحماسك يجعلان حضورك مميزاً في كل مشروع وخطوة."
+  },
+  {
+    "id": 48,
+    "name": "حوراء عباس",
+    "pin": "3259",
+    "quote": "ذكاؤك واجتهادك يصنعان الفرق دائماً، أتمنى لكِ عاماً مليئاً بالخير والتفوق."
+  },
+  {
+    "id": 49,
+    "name": "ريام",
+    "pin": "8218",
+    "quote": "خطواتك الواثقة وطموحك يلهمان من حولك، دمتِ متألقة في مسيرتك."
+  },
+  {
+    "id": 50,
+    "name": "مامون زياد",
+    "pin": "5390",
+    "quote": "تفكيرك العملي وهدوؤك يجعلانك مبدعاً في حل أصعب التحديات التقنية."
+  },
+  {
+    "id": 51,
+    "name": "مصطفى محمد",
+    "pin": "6739",
+    "quote": "كل عام وأنت بألف خير، وبانتظارك عام حافل بالنجاحات والأفكار المبدعة."
+  },
+  {
+    "id": 52,
+    "name": "عباس عسكر",
+    "pin": "5020",
+    "quote": "بهمتك العالية وتعاونك مع زملائك، أتمنى لك عاماً مكللاً بالتفوق والنجاح."
+  }
+];
+
+    const params = new URLSearchParams(window.location.search);
+    const urlId = params.get('id');
+    const idInput = document.getElementById('student-id');
+    const pinInput = document.getElementById('student-pin');
+    const hint = document.getElementById('welcome-hint');
+
+    if (urlId) {
+      const found = STUDENTS.find(s => s.id === Number(urlId));
+      if (found) {
+        idInput.value = found.id;
+        idInput.classList.add('hidden');
+        hint.textContent = "أهلاً " + found.name + "، أدخل رمز الحماية (PIN) الخاص بك لفتح بطاقتك.";
+      }
+    }
+
+    pinInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') unlockCard();
+    });
+
+    function unlockCard() {
+      const id = Number(idInput.value);
+      const pin = pinInput.value.trim();
+      const err = document.getElementById('error-msg');
+
+      const student = STUDENTS.find(s => s.id === id);
+      if (!student) {
+        err.textContent = "يرجى التأكد من رقم الطالب (من 1 إلى 52).";
+        return;
+      }
+      if (student.pin !== pin) {
+        err.textContent = "رمز PIN غير صحيح، يرجى المحاولة مرة أخرى.";
+        return;
+      }
+
+      err.textContent = "";
+      document.getElementById('display-name').textContent = student.name;
+      document.getElementById('display-quote').textContent = "“" + student.quote + "”";
+      document.getElementById('login-view').classList.add('hidden');
+      const cardView = document.getElementById('card-view');
+      cardView.classList.remove('hidden');
+      cardView.classList.add('fade-in');
+    }
+  </script>
+</body>
+</html>
